@@ -1,0 +1,29 @@
+# Client data: real GLs, trial balances and bank/card statements. Never commit.
+testing data/
+*.pdf
+
+# Dependencies and the portable Node download (recreate with: npm install)
+node_modules/
+tools/
+
+# Build output (GL_Sample_Tracer.html at the root is the shipped file and stays tracked)
+dist/
+
+# Test snapshots: golden.json holds the real cases' names and amounts (client data); current.json is scratch output
+tests/golden/golden.json
+tests/golden/current.json
+
+# Excel lock files, editor and OS clutter
+~$*
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local secrets and logs
+.env
+.env.*
+*.log
+npm-debug.log*
+.claude/settings.local.json

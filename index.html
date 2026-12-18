@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ziad Younes Tool</title>
+<meta name="claude:search" content="Ziad Younes Tool is an audit vouching web tool. Upload a general ledger, a list of audit samples and a trial balance, and it traces each sample from revenue or expense through AR/AP and Undeposited Funds to the bank or credit card, then exports an Excel workpaper. Dark futuristic glass design; similar to an audit sampling and bank tracing assistant.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#05070f;--g:rgba(255,255,255,.055);--gb:rgba(255,255,255,.12);--fg:#e9eeff;--mut:#8f9bbd;--c1:#5eead4;--c2:#818cf8;--c3:#f0abfc;--ok:#4ade80;--wn:#fbbf24;--er:#fb7185}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 15% 10%,#1b1f4d 0%,transparent 70%),radial-gradient(50% 45% at 90% 20%,#0f3b4a 0%,transparent 70%),radial-gradient(60% 60% at 60% 100%,#2a1250 0%,transparent 70%),var(--ink)}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);animation:drift 30s linear infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 14s ease-in-out infinite}
+.o1{width:380px;height:380px;background:#6366f1;top:-80px;left:-60px}.o2{width:320px;height:320px;background:#14b8a6;top:30%;right:-80px;animation-delay:-5s}.o3{width:300px;height:300px;background:#c026d3;bottom:-60px;left:35%;animation-delay:-9s;opacity:.35}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.12)}}@keyframes drift{to{background-position:56px 56px}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flow{to{background-position:200% 0}}@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+main{max-width:1060px;margin:0 auto;padding:36px 18px 60px}:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.hero{text-align:center;padding:28px 0 18px;animation:rise .8s both}
+.logo{width:74px;height:74px;margin:0 auto 14px;position:relative}.logo svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(94,234,212,.55))}.logo .ring{transform-origin:50% 50%;animation:spin 18s linear infinite}
+h1{font:700 clamp(34px,6vw,60px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 0%,var(--c1) 35%,var(--c2) 65%,var(--c3) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+.stamp{display:inline-block;margin-top:16px;padding:7px 18px;border:1px solid var(--gb);border-radius:999px;background:var(--g);backdrop-filter:blur(12px);font:500 13px "Space Grotesk",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--c1);box-shadow:0 0 24px rgba(94,234,212,.18)}
+.pipe{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:26px 0 6px;font-size:12px;color:var(--mut)}
+.node{padding:6px 12px;border-radius:10px;background:var(--g);border:1px solid var(--gb);backdrop-filter:blur(10px)}
+.arrow{width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--c1),var(--c2),transparent);background-size:200% 100%;animation:flow 2.4s linear infinite}
+.glass{background:var(--g);border:1px solid var(--gb);border-radius:20px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);padding:22px;margin:18px 0;animation:rise .8s both}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.step{position:relative;padding:18px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--gb);transition:.3s}
+.step:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.5);box-shadow:0 12px 40px rgba(94,234,212,.12)}
+.num{position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "Space Grotesk";color:#05070f;background:linear-gradient(135deg,var(--c1),var(--c2))}
+label{display:block;font:500 13px "Space Grotesk",sans-serif;margin:4px 0 8px;color:#fff;letter-spacing:.02em}.step small{display:block;color:var(--mut);font-size:11.5px;margin-top:8px;line-height:1.5}
+input[type=file]{width:100%;color:var(--mut);font-size:12px}
+input[type=file]::file-selector-button{margin-right:10px;padding:9px 14px;border:0;border-radius:10px;cursor:pointer;color:#05070f;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2))}
+input[type=text],select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--gb);background:rgba(5,7,15,.55);color:var(--fg);font-size:13px;outline:0;transition:.2s}
+input[type=text]:focus,select:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(94,234,212,.18)}select option{background:#0b1020}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.row>div{min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+button{position:relative;border:0;border-radius:14px;padding:13px 26px;font:700 14px "Space Grotesk",sans-serif;color:#05070f;cursor:pointer;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c3));background-size:200% auto;transition:.3s;box-shadow:0 8px 30px rgba(129,140,248,.35)}
+button:hover:not(:disabled){background-position:100% 0;transform:translateY(-2px);box-shadow:0 12px 40px rgba(94,234,212,.4)}
+#dl{color:var(--fg);background:var(--g);border:1px solid var(--gb);box-shadow:none;backdrop-filter:blur(10px)}#dl:not(:disabled){border-color:var(--c1);animation:pulse 2s infinite}
+button:disabled{opacity:.35;cursor:not-allowed}
+details{margin-top:16px}summary{cursor:pointer;color:var(--c1);font:500 13px "Space Grotesk";list-style:none}summary:before{content:"◆ ";color:var(--c2)}
+details p{color:var(--mut);font-size:12.5px;line-height:1.7}details b{color:#fff}
+.mut{color:var(--mut);font-size:13px}#msg{margin-top:14px;min-height:20px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:12.5px}th{color:var(--mut);font:500 11px "Space Grotesk";text-transform:uppercase;letter-spacing:.1em;text-align:left;padding:6px 10px}
+td{padding:11px 10px;background:rgba(255,255,255,.045);vertical-align:top}td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}tr:hover td{background:rgba(94,234,212,.08)}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}
+#out{overflow-x:auto}#out:not(:empty){background:var(--g);border:1px solid var(--gb);border-radius:20px;backdrop-filter:blur(22px);padding:14px;margin-top:18px;animation:rise .6s both}
+footer{text-align:center;margin-top:34px;color:var(--mut);font:500 12px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase}footer span{color:var(--c3)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fw{display:flex;align-items:center;gap:8px}.fw input{flex:1;min-width:0}
+.xb{width:22px;height:22px;min-width:22px;padding:0;border-radius:50%;font:700 14px/1 Arial,sans-serif;color:var(--fg);background:rgba(255,255,255,.1);border:1px solid var(--gb);box-shadow:none;cursor:pointer;visibility:hidden;transition:.2s}.xb:hover:not(:disabled){background:var(--er);color:#fff;transform:none;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;border:1px solid var(--gb);background:var(--g);font-size:11.5px;max-width:100%}.chip .xb{visibility:visible}
+button.sec{background:var(--g);color:var(--fg);border:1px solid var(--gb);box-shadow:none}button.sec:hover:not(:disabled){border-color:var(--c1);box-shadow:none}
+#vrep{margin-top:14px}.vh{font:700 13px "Space Grotesk",sans-serif;margin-bottom:6px}.vi{font-size:12.5px;padding:5px 10px;margin:3px 0;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid var(--bd,#444)}.vi.er{border-color:var(--er)}.vi.wn{border-color:var(--wn)}.vi.ok{border-color:var(--ok)}
+select[multiple]{min-height:120px}
+.rtp{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.rt{flex:1 1 220px;padding:9px 12px;border-radius:12px;border:1px solid var(--gb);background:var(--g);font-size:12px;color:var(--mut)}.rt b{color:var(--fg)}.rt small{display:block;margin-top:2px;font-size:11px}.rt.on{border-color:var(--ok);background:rgba(74,222,128,.08);color:var(--fg)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid currentColor;white-space:nowrap}.sumrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+</style></head><body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<main>
+<header class="hero">
+<div class="logo"><svg viewBox="0 0 100 100" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eead4"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><g class="ring"><circle cx="50" cy="50" r="44" stroke="url(#lg)" stroke-width="2" stroke-dasharray="6 9"/></g><path d="M30 34h40L30 66h40" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="30" r="4" fill="#5eead4"/></svg></div>
+<h1>Ziad Younes Tool</h1>
+<div class="stamp">Auditing Smarter. Faster. Simpler.</div>
+<div class="pipe"><span class="node">Revenue / Expense</span><i class="arrow"></i><span class="node">AR / AP</span><i class="arrow"></i><span class="node">Undeposited Funds</span><i class="arrow"></i><span class="node">Bank / Card</span><i class="arrow"></i><span class="node">Vouched ✓</span></div>
+</header>
+<section class="glass">
+<div class="steps">
+<div class="step"><span class="num">1</span><label>General Ledger (.xlsx)</label><div class="fw"><input type="file" id="gf" accept=".xlsx,.xls"><button type="button" class="xb" data-for="gf" title="Remove this file" aria-label="Remove the General Ledger file">×</button></div><small>All company transactions for the year.</small></div>
+<div class="step"><span class="num">2</span><label>Samples (.xlsx)</label><div class="fw"><input type="file" id="sf" accept=".xlsx,.xls"><button type="button" class="xb" data-for="sf" title="Remove this file" aria-label="Remove the Samples file">×</button></div><small>The items you selected to vouch.</small></div>
+<div class="step"><span class="num">3</span><label>Trial balance (.xlsx)</label><div class="fw"><input type="file" id="tf" accept=".xlsx,.xls"><button type="button" class="xb" data-for="tf" title="Remove this file" aria-label="Remove the Trial balance file">×</button></div><small>Leadsheet in column A, GL account names in column B+. The tool ties each name to the GL automatically.</small></div>
+<div class="step"><span class="num">4</span><label>Bank / card statements (PDF)</label><input type="file" id="pf" accept=".pdf" multiple><div id="pfl" class="chips"></div><small>Optional. Adds a highlighted screenshot of each traced bank line. Click × on a file to remove it.</small></div>
+</div>
+<div class="row">
+<div><label>Samples are</label><select id="mt"><option value="rev">Revenue (tries every route)</option><option value="exp">Expense (tries every route)</option></select></div>
+</div>
+<details><summary>Advanced mapping (document and payment type names)</summary><div class="row">
+<div><label>Bill type</label><input type="text" id="bt" value="Bill"></div>
+<div><label>Bill payment type</label><input type="text" id="bpt" value="Bill Pmt -Check"></div>
+<div><label>Invoice type</label><input type="text" id="it" value="Invoice"></div>
+<div><label>Payment type</label><input type="text" id="pt" value="Payment"></div></div><p>Type names are not case-sensitive. QuickBooks Online names such as "Bill Payment (Check)" and "Credit Card Expense" are recognised automatically. Exports that show amounts with natural signs (QuickBooks Online) are detected and converted.</p></details>
+<details><summary>Supported tracing routes and accepted file formats</summary><p><b>Revenue:</b> 1) Invoice → AR → Undeposited Funds → Bank · 2) Invoice → AR → Bank · 3) Direct revenue → Undeposited Funds → Bank · 4) Direct revenue → Bank.<br><b>Expense:</b> 5) Bill → AP → Bill payment → Bank · 6) Direct expense → Bank · 7) Direct expense → Credit card · 8) Bill → AP → other payment entry (check or card) → Bank.<br>Each sample is traced by the first route that fits. Partial payments, one payment for several documents and several payments for one document are allocated with integer-cent arithmetic, and a payment is never allocated twice.<br><b>General Ledger headers:</b> Type, Date, Account (mandatory); Num, Name, Split (recommended); Amount (mandatory); Memo (optional). Alternative names such as Transaction Type, Txn Date, Number, Customer, Vendor, GL Account, Offset Account, Transaction Amount and Description are recognised.<br><b>Samples headers:</b> Num and Name (required); Sample # (recommended); Acc, Date and Amount (needed for directly booked samples).<br><b>Statuses:</b> Matched · Partially Matched · Multiple Possible Matches · Needs Review · Unmatched. A weak or approximate match is never confirmed automatically.</p></details>
+<div class="actions"><button id="vbtn" type="button" class="sec">Validate files</button><button id="run">Run trace</button><button id="dl" disabled>Download Excel</button></div>
+<div id="vrep"></div>
+<div id="msg" class="mut"></div>
+</section>
+<div id="rtp" class="rtp"></div>
+<div id="out"></div>
+<footer>All Respect for <span>Ziad Younes</span></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+<script type="module" src="/src/ui/app.ts"></script>
+</body></html>

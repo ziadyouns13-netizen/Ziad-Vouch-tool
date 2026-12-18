@@ -1,0 +1,10 @@
+const fs=require('fs'),XLSX=require('xlsx');
+eval(fs.readFileSync('core2.js','utf8').replace('/*CORE*/','')+';global.trace=trace;global.fd=fd;global.validate=validate');
+const R=f=>XLSX.readFile(f,{cellDates:true});
+const V=validate({gl:R('/mnt/user-data/uploads/GL_2025.xlsx'),sm:R('/mnt/user-data/uploads/New_samples.xlsx'),tb:R('/mnt/user-data/outputs/Trial_Balance_filled.xlsx')});
+console.log('ERRORS',V.E);console.log('WARNINGS',V.W);console.log('INFO',V.I);
+const base={roles:V.tb.roles,it:'Invoice',pt:'Payment',bt:'Bill',bpt:'Bill Pmt -Check'};
+const out=r=>console.log(r.id,'R'+r.route,r.status.padEnd(24),r.conf.padEnd(6),r.bank?(fd(r.bank.day)+' '+(r.bank.amt/100)+' row '+r.bank.row):'-', 'legs',r.legs.length,'alloc',r.allocated/100,'rem',r.remaining/100,'|',r.explain.slice(0,150));
+console.log('--- REVENUE samples');trace(V.gl,V.sm,{...base,mt:'rev'}).forEach(out);
+const e=[{'sample #':'A',num:'31410',name:'RSI Signs'},{'sample #':'B',num:'188562',name:'Berkshire Eagle'},{'sample #':'C',num:'2739',name:'Neonet Technologies',acc:'Marketing',amount:180},{'sample #':'D',num:'ACH',name:'413Buzz (CVCS)',acc:'Marketing',amount:500,date:new Date('2025-01-08T00:00:00Z')}];
+console.log('--- EXPENSE samples');trace(V.gl,e,{...base,mt:'exp'}).forEach(out);

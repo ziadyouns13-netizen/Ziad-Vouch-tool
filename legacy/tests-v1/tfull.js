@@ -1,0 +1,33 @@
+const fs=require('fs'),{JSDOM}=require('jsdom'),XLSX=require('xlsx'),ExcelJSN=require('exceljs');
+const html=fs.readFileSync('tool.html','utf8').replace(/<script src="[^"]*"><\/script>\n?/g,'');
+const D=(m,d)=>new Date(Date.UTC(2026,m-1,d));
+const wbOf=a=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(a),'S');return w};
+const rows=[['Type','Date','Num','Name','Account','Split','Amount','Memo']];
+[[5,5,'Sobol Forest Hills',974.38],[5,5,'Sobol Beverly',832.31],[5,12,'Sobol Forest Hills',864.88]].forEach(([m,d,n,a])=>{rows.push(['Deposit',D(m,d),'',n,'1121 Primary Checking (0965)','4100 Royalty Fees',a,'Online ACH \u0007bell \u0001']);rows.push(['Deposit',D(m,d),'',n,'4100 Royalty Fees','1121 Primary Checking (0965)',-a,'Online ACH'])});
+const buf=w=>XLSX.write(w,{bookType:'xlsx',type:'buffer'});
+(async()=>{
+ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/'});const w=dom.window,d=w.document;
+ const {createCanvas}=require('canvas');const oc=d.createElement.bind(d);d.createElement=t=>t==='canvas'?createCanvas(300,150):oc(t);const errs=[];w.addEventListener('error',e=>errs.push('window error: '+e.message));w.addEventListener('unhandledrejection',e=>errs.push('unhandled: '+(e.reason&&e.reason.message)));
+ w.eval(fs.readFileSync('node_modules/xlsx/dist/xlsx.full.min.js','utf8'));w.eval(fs.readFileSync('node_modules/exceljs/dist/exceljs.min.js','utf8'));
+ w.pdfjsLib=require('pdfjs-dist/legacy/build/pdf.js');
+ if(!w.File.prototype.arrayBuffer)w.File.prototype.arrayBuffer=function(){return new Promise(r=>{const fr=new w.FileReader();fr.onload=()=>r(fr.result);fr.readAsArrayBuffer(this)})};
+ const F=(b,n)=>new w.File([b],n),setF=(id,f)=>{const i=d.getElementById(id);Object.defineProperty(i,'files',{value:[f],configurable:true});i.dispatchEvent(new w.Event('change'))};
+ const wait=async(fn,ms=60000)=>{const t=Date.now();while(Date.now()-t<ms){if(fn())return true;await new Promise(r=>setTimeout(r,150))}return false};
+ setF('gf',F(buf(wbOf(rows)),'gl.xlsx'));
+ setF('sf',F(buf(wbOf([['Sample #','Num','Name','Acc','Date','Amount'],['1/A','','Sobol Forest Hills','4100 Royalty Fees',D(5,5),-974.38],['1-A','','Sobol Beverly','4100 Royalty Fees',D(5,5),-832.31],[3,'','Sobol Forest Hills','4100 Royalty Fees',D(5,12),-864.88]])),'samples.xlsx'));
+ setF('tf',F(buf(wbOf([['Cash','1121 Primary Checking (0965)'],['Accounts receivable','Accounts Receivable']])),'tb.xlsx'));
+ await wait(()=>/Validation report/.test(d.getElementById('vrep').textContent));
+ // add the PDF exactly like the user does (file input change)
+ const pf=d.getElementById('pf');Object.defineProperty(pf,'files',{value:[F(fs.readFileSync('/mnt/user-data/uploads/20260529-statements-0965-.pdf'),'20260529-statements-0965-.pdf')],configurable:true});pf.dispatchEvent(new w.Event('change'));
+ console.log('pdf chips shown:',d.querySelectorAll('#pfl .chip').length);
+ d.getElementById('run').click();
+ const ok=await wait(()=>!d.getElementById('dl').disabled||/class="er"/.test(d.getElementById('msg').innerHTML));
+ console.log('finished:',ok,'| download enabled:',!d.getElementById('dl').disabled);console.log('MSG:',d.getElementById('msg').textContent);
+ console.log('evidence column in table:',[...d.querySelectorAll('#out table tr')].slice(1).map(tr=>tr.children[8].textContent.slice(0,70)+(tr.children[8].querySelector('img')?' [IMG]':'')).join(' || '));
+ console.log('page errors:',errs);
+ const bytes=w.eval('bytes');fs.writeFileSync('page_out.xlsx',Buffer.from(bytes));const wb=new ExcelJSN.Workbook();await wb.xlsx.load(Buffer.from(bytes));
+ console.log('DOWNLOADED FILE -> sheets:',wb.worksheets.map(s=>s.name+':'+s.getImages().length+' picture(s)').join(' | '));
+ d.querySelector('#pfl .chip .xb').click();console.log('after REMOVING the PDF -> download enabled:',!d.getElementById('dl').disabled,'| message:',d.getElementById('msg').textContent);
+ d.getElementById('run').click();await wait(()=>!d.getElementById('dl').disabled);console.log('re-run WITHOUT any PDF -> message:',d.getElementById('msg').textContent);
+ const b2=w.eval('bytes');const w3=new ExcelJSN.Workbook();await w3.xlsx.load(Buffer.from(b2));console.log('file without PDFs -> pictures:',w3.worksheets.map(s=>s.name+':'+s.getImages().length).join(' | '));
+ process.exit(0)})().catch(e=>{console.log('ERR',e.stack);process.exit(1)});

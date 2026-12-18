@@ -1,0 +1,29 @@
+{
+  "name": "ziad-younes-tool",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ziad Younes Tool: audit vouching (GL sample tracer). Runs fully in the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/publish.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "golden:legacy": "node tests/golden/capture.mjs",
+    "golden:update": "vite-node tests/golden/update.ts",
+    "golden:diff": "vite-node tests/golden/update.ts tests/golden/current.json && node tests/golden/diff.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "exceljs": "4.4.0",
+    "pdfjs-dist": "3.11.174",
+    "tesseract.js": "5.1.1",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vite-plugin-singlefile": "^2.0.0",
+    "vitest": "^2.1.0",
+    "xlsx": "0.18.5"
+  }
+}
